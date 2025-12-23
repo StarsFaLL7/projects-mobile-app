@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:pages="using:AlphaProjectManagerMobileApp.Views.Pages"
+       xmlns:controls1="using:AlphaProjectManagerMobileApp.Controls"
+       FlyoutBehavior="Flyout"
+       FlyoutBackgroundColor="{StaticResource PrimaryColor}"
+       FlyoutWidth="280"
+       x:Class="AlphaProjectManagerMobileApp.AppShell">
+
+    <!-- Кастомная шапка Flyout меню -->
+    <Shell.FlyoutHeader>
+        <controls1:CustomFlyoutHeader />
+    </Shell.FlyoutHeader>
+
+    <!-- Кастомный шаблон элементов меню -->
+    <Shell.ItemTemplate>
+        <DataTemplate>
+            <Grid ColumnDefinitions="Auto, *" 
+                  Padding="20,15"
+                  BackgroundColor="Transparent">
+                <Image Source="{Binding FlyoutIcon}"
+                       HeightRequest="24"
+                       WidthRequest="24"
+                       VerticalOptions="Center" />
+                <Label Grid.Column="1"
+                       Text="{Binding Title}"
+                       FontSize="16"
+                       TextColor="{StaticResource White}"
+                       VerticalOptions="Center"
+                       Margin="15,0,0,0" />
+            </Grid>
+        </DataTemplate>
+    </Shell.ItemTemplate>
+
+    <!-- Шаблон выбранного элемента -->
+    <Shell.MenuItemTemplate>
+        <DataTemplate>
+            <Grid ColumnDefinitions="Auto, *" 
+                  Padding="20,15"
+                  BackgroundColor="Transparent">
+                <Image Source="{Binding Icon}"
+                       HeightRequest="24"
+                       WidthRequest="24"
+                       VerticalOptions="Center" />
+                <Label Grid.Column="1"
+                       Text="{Binding Text}"
+                       FontSize="16"
+                       TextColor="White"
+                       VerticalOptions="Center"
+                       Margin="15,0,0,0" />
+            </Grid>
+        </DataTemplate>
+    </Shell.MenuItemTemplate>
+
+    <!-- Пункты меню -->
+    <FlyoutItem Title="Главная" Icon="home.png">
+        <ShellContent ContentTemplate="{DataTemplate pages:HomePage}" 
+                      Route="main" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Проекты" Icon="projects.png">
+        <ShellContent ContentTemplate="{DataTemplate pages:ProjectsPage}" 
+                      Route="projects" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Заявки" Icon="applications.png">
+        <ShellContent ContentTemplate="{DataTemplate pages:ApplicationsPage}" 
+                      Route="applications" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Кейсы" Icon="cases.png">
+        <ShellContent ContentTemplate="{DataTemplate pages:CasesPage}" 
+                      Route="cases" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Студенты" Icon="students.png">
+        <ShellContent ContentTemplate="{DataTemplate pages:StudentsPage}" 
+                      Route="students" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Поиск" Icon="search.png">
+        <ShellContent ContentTemplate="{DataTemplate pages:SearchPage}" 
+                      Route="search" />
+    </FlyoutItem>
+
+    <!-- Разделитель (пустой FlyoutItem) -->
+    <FlyoutItem FlyoutItemIsVisible="True" IsEnabled="False">
+        <FlyoutItem.FlyoutIcon>
+            <FontImageSource Glyph="" Color="Transparent" />
+        </FlyoutItem.FlyoutIcon>
+        <ShellContent>
+            <ContentPage>
+                <BoxView HeightRequest="1" 
+                         BackgroundColor="{StaticResource DividerColor}"
+                         Margin="20,10" />
+            </ContentPage>
+        </ShellContent>
+    </FlyoutItem>
+
+    <FlyoutItem Title="Настройки" Icon="settings.png">
+        <ShellContent ContentTemplate="{DataTemplate pages:SettingsPage}" 
+                      Route="settings" />
+    </FlyoutItem>
+
+</Shell>

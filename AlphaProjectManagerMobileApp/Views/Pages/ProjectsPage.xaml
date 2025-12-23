@@ -1,0 +1,141 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:projects="using:AlphaProjectManagerMobileApp.ViewModels.Projects"
+             x:Class="AlphaProjectManagerMobileApp.Views.Pages.ProjectsPage"
+             x:DataType="projects:ProjectsViewModel"
+             x:Name="ThisPage"
+             Title="Проекты"
+             BackgroundColor="{StaticResource BackgroundColor}">
+
+    <Grid RowDefinitions="Auto, *">
+        
+        <!-- Кнопки действий -->
+        <Grid Grid.Row="0" 
+              ColumnDefinitions="Auto, *"
+              Padding="15,10"
+              ColumnSpacing="10">
+            
+            <Button Grid.Column="0"
+                    Text="Создать"
+                    BackgroundColor="{StaticResource PrimaryColor}"
+                    TextColor="White"
+                    CornerRadius="8"
+                    HeightRequest="40"
+                    Padding="20,0"
+                    Command="{Binding CreateProjectCommand}" />
+            
+            <Button Grid.Column="1"
+                    Text="Импорт из TeamProject"
+                    BackgroundColor="{StaticResource SurfaceColor}"
+                    TextColor="{StaticResource TextPrimaryColor}"
+                    BorderColor="{StaticResource DividerColor}"
+                    BorderWidth="1"
+                    CornerRadius="8"
+                    HeightRequest="40"
+                    HorizontalOptions="Start"
+                    Padding="15,0"
+                    Command="{Binding ImportCommand}" />
+        </Grid>
+
+        <!-- Список проектов -->
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding Projects}"
+                        SelectionMode="None"
+                        Margin="15,0">
+            
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="projects:ProjectItem">
+                    <Frame BackgroundColor="{StaticResource SurfaceColor}"
+                           CornerRadius="10"
+                           Padding="15"
+                           Margin="0,0,0,10"
+                           HasShadow="True"
+                           BorderColor="Transparent">
+                        
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer 
+                                Command="{Binding Source={x:Reference ThisPage}, Path=BindingContext.OpenProjectCommand}"
+                                CommandParameter="{Binding .}" />
+                        </Frame.GestureRecognizers>
+                        
+                        <Grid ColumnDefinitions="*, Auto">
+                            <VerticalStackLayout Grid.Column="0" Spacing="5">
+                                
+                                <!-- Название проекта -->
+                                <Label Text="{Binding Title}"
+                                       FontSize="15"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource TextPrimaryColor}"
+                                       LineBreakMode="WordWrap"
+                                       MaxLines="3" />
+                                
+                                <!-- Название команды -->
+                                <Label Text="{Binding TeamTitleText}"
+                                       FontSize="15"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource TextPrimaryColor}"
+                                       LineBreakMode="WordWrap"
+                                       MaxLines="3" />
+                                
+                                <!-- Статус -->
+                                <HorizontalStackLayout Spacing="3" Margin="0,5,0,0">
+                                    <Label Text="Статус:"
+                                           FontSize="13"
+                                           TextColor="{StaticResource TextSecondaryColor}" />
+                                    <Label Text="{Binding StatusText}"
+                                           FontSize="13"
+                                           TextColor="{StaticResource SecondaryColor}" />
+                                </HorizontalStackLayout>
+                                
+                                <!-- Год, семестр -->
+                                <HorizontalStackLayout Spacing="3">
+                                    <Label Text="{Binding DateText}"
+                                           FontSize="13"
+                                           TextColor="{StaticResource TextSecondaryColor}" />
+                                </HorizontalStackLayout>
+                                
+                            </VerticalStackLayout>
+                            
+                            <Image Grid.Column="1"
+                                   Source="chevron_right_dark.png"
+                                   HeightRequest="20"
+                                   WidthRequest="20"
+                                   VerticalOptions="Center" />
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            
+            <CollectionView.EmptyView>
+                <VerticalStackLayout VerticalOptions="Center" 
+                                     HorizontalOptions="Center"
+                                     Padding="20">
+                    <Label Text="Проектов пока нет"
+                           FontSize="16"
+                           TextColor="{StaticResource TextSecondaryColor}"
+                           HorizontalOptions="Center" />
+                    <Label Text="Создайте новый проект или импортируйте из TeamProject"
+                           FontSize="14"
+                           TextColor="{StaticResource TextSecondaryColor}"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center"
+                           Margin="0,10,0,0" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+            
+        </CollectionView>
+
+        <!-- Индикатор загрузки -->
+        <ActivityIndicator Grid.Row="1"
+                           IsRunning="{Binding IsLoading}"
+                           IsVisible="{Binding IsLoading}"
+                           Color="{StaticResource PrimaryColor}"
+                           HeightRequest="50"
+                           WidthRequest="50"
+                           VerticalOptions="Center"
+                           HorizontalOptions="Center" />
+        
+    </Grid>
+    
+</ContentPage>

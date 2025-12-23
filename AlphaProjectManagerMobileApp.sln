@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AlphaProjectManagerMobileApp", "AlphaProjectManagerMobileApp\AlphaProjectManagerMobileApp.csproj", "{1395C171-6CDB-447A-9A31-CF337F5C1DE5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ApiModels", "ApiModels\ApiModels.csproj", "{AEDB5DA5-BF0A-4DE9-9860-B808DDF2AD92}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Domain", "Domain\Domain.csproj", "{D40EE5ED-B61F-4C7B-AFD1-FCF9644DDD2B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{1395C171-6CDB-447A-9A31-CF337F5C1DE5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1395C171-6CDB-447A-9A31-CF337F5C1DE5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1395C171-6CDB-447A-9A31-CF337F5C1DE5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1395C171-6CDB-447A-9A31-CF337F5C1DE5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AEDB5DA5-BF0A-4DE9-9860-B808DDF2AD92}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AEDB5DA5-BF0A-4DE9-9860-B808DDF2AD92}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AEDB5DA5-BF0A-4DE9-9860-B808DDF2AD92}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AEDB5DA5-BF0A-4DE9-9860-B808DDF2AD92}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D40EE5ED-B61F-4C7B-AFD1-FCF9644DDD2B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D40EE5ED-B61F-4C7B-AFD1-FCF9644DDD2B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D40EE5ED-B61F-4C7B-AFD1-FCF9644DDD2B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D40EE5ED-B61F-4C7B-AFD1-FCF9644DDD2B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

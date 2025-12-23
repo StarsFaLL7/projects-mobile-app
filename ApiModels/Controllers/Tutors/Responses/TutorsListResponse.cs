@@ -1,0 +1,6 @@
+﻿namespace ApiModels.Controllers.Tutors.Responses;
+
+public class TutorsListResponse
+{
+    public required List<TutorResponse> Tutors { get; set; }
+}

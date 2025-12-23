@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="using:AlphaProjectManagerMobileApp.ViewModels"
+             x:Class="AlphaProjectManagerMobileApp.Views.Auth.RegisterPage"
+             x:DataType="viewModels:LoginViewModel">
+
+    <Grid RowSpacing="30" Padding="20,40,20,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Button Grid.Row="0"
+                Text="Вход"
+                BackgroundColor="{StaticResource PrimaryColor}"
+                TextColor="White"
+                CornerRadius="8"
+                HeightRequest="40"
+                Padding="20,0"
+                HorizontalOptions="End"
+                Command="{Binding NavigateToLoginCommand}" />
+
+        <Label Grid.Row="1"
+               Text="Регистрация"
+               HorizontalOptions="Center"
+               FontSize="24"
+               Margin="0,20,0,10" />
+
+        <VerticalStackLayout Grid.Row="2" Spacing="6">
+            <Label Text="ФИО" />
+            <Entry Text="{Binding FullName}" Placeholder="Иванов Петр Петрович" />
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Grid.Row="3" Spacing="6">
+            <Label Text="Email" />
+            <Entry Text="{Binding Email}" Placeholder="example@mail.com" />
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Grid.Row="4" Spacing="6">
+            <Label Text="Пароль" />
+            <Entry Text="{Binding Password}" Placeholder="************" IsPassword="True" />
+        </VerticalStackLayout>
+
+        
+        <Button Grid.Row="5"
+                Text="Зарегистрироваться"
+                BackgroundColor="{StaticResource PrimaryColor}"
+                TextColor="White"
+                CornerRadius="8"
+                Margin="0,20,0,0"
+                HorizontalOptions="Center"
+                Padding="20,0"
+                WidthRequest="200"
+                HeightRequest="40"
+                Command="{Binding RegisterCommand}" />
+    </Grid>
+</ContentPage>

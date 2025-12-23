@@ -1,0 +1,187 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:students="using:AlphaProjectManagerMobileApp.ViewModels.Students"
+             xmlns:behaviors="using:AlphaProjectManagerMobileApp.Behaviors"
+             x:Class="AlphaProjectManagerMobileApp.Views.Pages.StudentsPage"
+             x:DataType="students:StudentsViewModel"
+             x:Name="ThisPage"
+             Title="Студенты"
+             BackgroundColor="{StaticResource BackgroundColor}">
+
+    <Grid RowDefinitions="Auto, *, Auto">
+        
+        <!-- Поиск -->
+        <Frame Grid.Row="0"
+               BackgroundColor="{StaticResource SurfaceColor}"
+               CornerRadius="10"
+               Padding="0"
+               Margin="15,10"
+               HasShadow="True"
+               BorderColor="Transparent">
+            <Grid ColumnDefinitions="Auto, *">
+                <Image Source="search_dark.png"
+                       HeightRequest="20"
+                       WidthRequest="20"
+                       Margin="15,0,10,0"
+                       VerticalOptions="Center" />
+                
+                <Entry Grid.Column="1"
+                       Placeholder="Поиск студентов..."
+                       Text="{Binding SearchQuery}"
+                       FontSize="16"
+                       TextColor="{StaticResource TextPrimaryColor}"
+                       PlaceholderColor="{StaticResource TextSecondaryColor}"
+                       BackgroundColor="Transparent"
+                       Margin="0,0,15,0">
+                    <Entry.Behaviors>
+                        <behaviors:EventToCommandBehavior EventName="TextChanged" 
+                                                Command="{Binding SearchCommand}" />
+                    </Entry.Behaviors>
+                </Entry>
+            </Grid>
+        </Frame>
+
+        <!-- Список студентов -->
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding Students}"
+                        SelectionMode="None"
+                        Margin="15,0"
+                        RemainingItemsThreshold="5"
+                        RemainingItemsThresholdReachedCommand="{Binding LoadMoreCommand}">
+            
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="students:StudentItem">
+                    <Frame BackgroundColor="{StaticResource SurfaceColor}"
+                           CornerRadius="10"
+                           Padding="15"
+                           Margin="0,0,0,10"
+                           HasShadow="True"
+                           BorderColor="Transparent">
+                        
+                        <Grid ColumnDefinitions="*, Auto" RowDefinitions="Auto, Auto">
+                            
+                            <!-- ФИО студента -->
+                            <Label Grid.Row="0"
+                                   Grid.Column="0"
+                                   Text="{Binding FullName}"
+                                   FontSize="16"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource TextPrimaryColor}" />
+                            
+                            <!-- Кнопка редактирования -->
+                            <ImageButton Grid.Row="0"
+                                         Grid.RowSpan="3"
+                                         Grid.Column="1"
+                                         Source="edit_dark.png"
+                                         HeightRequest="24"
+                                         WidthRequest="24"
+                                         BackgroundColor="Transparent"
+                                         VerticalOptions="Center"
+                                         Command="{Binding Source={x:Reference ThisPage}, Path=BindingContext.EditStudentCommand}"
+                                         CommandParameter="{Binding .}" />
+                            
+                            <!-- Группа -->
+                            <HorizontalStackLayout Grid.Row="1" 
+                                                   Grid.Column="0"
+                                                   Margin="0,5,0,0"
+                                                   Spacing="3">
+                                <Label Text="Группа:"
+                                       FontSize="13"
+                                       TextColor="{StaticResource TextSecondaryColor}" />
+                                <Label Text="{Binding Group}"
+                                       FontSize="13"
+                                       TextColor="{StaticResource SecondaryColor}" />
+                            </HorizontalStackLayout>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            
+            <CollectionView.EmptyView>
+                <VerticalStackLayout VerticalOptions="Center" 
+                                     HorizontalOptions="Center"
+                                     Padding="20">
+                    <Label Text="{Binding EmptyMessage}"
+                           FontSize="16"
+                           TextColor="{StaticResource TextSecondaryColor}"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+            
+            <!-- Footer с индикатором загрузки дополнительных данных -->
+            <CollectionView.Footer>
+                <VerticalStackLayout>
+                    <ActivityIndicator IsRunning="{Binding IsLoadingMore}"
+                                       IsVisible="{Binding IsLoadingMore}"
+                                       Color="{StaticResource PrimaryColor}"
+                                       HeightRequest="30"
+                                       Margin="0,10" />
+                </VerticalStackLayout>
+            </CollectionView.Footer>
+            
+        </CollectionView>
+
+        <!-- Пагинация -->
+        <Grid Grid.Row="2"
+              BackgroundColor="{StaticResource SurfaceColor}"
+              Padding="15,10"
+              ColumnDefinitions="Auto, *, Auto">
+            
+            <!-- Кнопка "Назад" -->
+            <Button Grid.Column="0"
+                    Text="← Назад"
+                    BackgroundColor="Transparent"
+                    TextColor="{StaticResource PrimaryColor}"
+                    FontSize="14"
+                    IsEnabled="{Binding CanGoPrevious}"
+                    Opacity="{Binding CanGoPrevious, Converter={StaticResource BoolToOpacityConverter}}"
+                    Command="{Binding PreviousPageCommand}" />
+            
+            <!-- Информация о странице -->
+            <HorizontalStackLayout Grid.Column="1"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"
+                                   Spacing="5">
+                <Label Text="Страница"
+                       FontSize="14"
+                       TextColor="{StaticResource TextSecondaryColor}" />
+                <Label Text="{Binding CurrentPage}"
+                       FontSize="14"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource TextPrimaryColor}" />
+                <Label Text="из"
+                       FontSize="14"
+                       TextColor="{StaticResource TextSecondaryColor}" />
+                <Label Text="{Binding TotalPages}"
+                       FontSize="14"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource TextPrimaryColor}" />
+            </HorizontalStackLayout>
+            
+            <!-- Кнопка "Вперед" -->
+            <Button Grid.Column="2"
+                    Text="Вперед →"
+                    BackgroundColor="Transparent"
+                    TextColor="{StaticResource PrimaryColor}"
+                    FontSize="14"
+                    IsEnabled="{Binding CanGoNext}"
+                    Opacity="{Binding CanGoNext, Converter={StaticResource BoolToOpacityConverter}}"
+                    Command="{Binding NextPageCommand}" />
+            
+        </Grid>
+
+        <!-- Индикатор загрузки -->
+        <ActivityIndicator Grid.Row="1"
+                           IsRunning="{Binding IsLoading}"
+                           IsVisible="{Binding IsLoading}"
+                           Color="{StaticResource PrimaryColor}"
+                           HeightRequest="50"
+                           WidthRequest="50"
+                           VerticalOptions="Center"
+                           HorizontalOptions="Center" />
+        
+    </Grid>
+    
+</ContentPage>

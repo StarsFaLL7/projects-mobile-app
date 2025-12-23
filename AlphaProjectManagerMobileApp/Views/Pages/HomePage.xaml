@@ -1,0 +1,208 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:AlphaProjectManagerMobileApp.ViewModels.Home"
+             xmlns:home="using:AlphaProjectManagerMobileApp.ViewModels.Home"
+             xmlns:models="using:AlphaProjectManagerMobileApp.Models"
+             xmlns:meeting="using:AlphaProjectManagerMobileApp.Models.Meeting"
+             x:Class="AlphaProjectManagerMobileApp.Views.Pages.HomePage"
+             x:DataType="viewmodels:HomeViewModel"
+             x:Name="ThisPage"
+             Title="Главная"
+             BackgroundColor="{StaticResource BackgroundColor}">
+
+    <Grid RowDefinitions="Auto, *">
+        
+        <!-- Вкладки -->
+        <Grid Grid.Row="0" 
+              ColumnDefinitions="*, *"
+              BackgroundColor="{StaticResource SurfaceColor}"
+              Padding="0">
+            
+            <!-- Вкладка "Встречи" -->
+            <Grid Grid.Column="0">
+                <Button Text="Встречи"
+                        BackgroundColor="Transparent"
+                        TextColor="{Binding IsMeetingsTabActive, Converter={StaticResource BoolToTabColorConverter}}"
+                        FontAttributes="{Binding IsMeetingsTabActive, Converter={StaticResource BoolToFontAttributesConverter}}"
+                        BorderWidth="0"
+                        Command="{Binding SwitchToMeetingsCommand}" />
+                <BoxView HeightRequest="3"
+                         BackgroundColor="{StaticResource SecondaryColor}"
+                         VerticalOptions="End"
+                         IsVisible="{Binding IsMeetingsTabActive}" />
+            </Grid>
+            
+            <!-- Вкладка "Контр. точки" -->
+            <Grid Grid.Column="1">
+                <Button Text="Контр. точки"
+                        BackgroundColor="Transparent"
+                        TextColor="{Binding IsCheckpointsTabActive, Converter={StaticResource BoolToTabColorConverter}}"
+                        FontAttributes="{Binding IsCheckpointsTabActive, Converter={StaticResource BoolToFontAttributesConverter}}"
+                        BorderWidth="0"
+                        Command="{Binding SwitchToCheckpointsCommand}" />
+                <BoxView HeightRequest="3"
+                         BackgroundColor="{StaticResource SecondaryColor}"
+                         VerticalOptions="End"
+                         IsVisible="{Binding IsCheckpointsTabActive}" />
+            </Grid>
+            
+        </Grid>
+
+        <!-- Контент вкладок -->
+        <Grid Grid.Row="1">
+            
+            <!-- Вкладка "Встречи" -->
+            <Grid IsVisible="{Binding IsMeetingsTabActive}">
+                <ScrollView>
+                    <VerticalStackLayout Padding="15" Spacing="10">
+                        
+                        <Label Text="Ближайшие встречи:"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextPrimaryColor}"
+                               Margin="0,10,0,15" />
+
+                        <CollectionView ItemsSource="{Binding Meetings}"
+                                        SelectionMode="None">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="meeting:MeetingBriefModel">
+                                    <Frame BackgroundColor="{StaticResource SurfaceColor}"
+                                           CornerRadius="8"
+                                           Padding="15"
+                                           Margin="0,0,0,10"
+                                           HasShadow="True"
+                                           BorderColor="Transparent">
+                                        <Frame.GestureRecognizers>
+                                            <TapGestureRecognizer 
+                                                Command="{Binding Source={x:Reference ThisPage}, Path=BindingContext.OpenMeetingCommand}"
+                                                CommandParameter="{Binding .}" />
+                                        </Frame.GestureRecognizers>
+                                        
+                                        <Grid ColumnDefinitions="*, Auto">
+                                            <VerticalStackLayout Grid.Column="0" Spacing="3">
+                                                <Label Text="{Binding TeamTitleText}"
+                                                       FontSize="16"
+                                                       FontAttributes="Bold"
+                                                       TextColor="{StaticResource TextPrimaryColor}" />
+                                                <Label Text="{Binding DateTimeText}"
+                                                       FontSize="14"
+                                                       TextColor="{StaticResource TextSecondaryColor}" />
+                                            </VerticalStackLayout>
+                                            
+                                            <Image Grid.Column="1"
+                                                   Source="chevron_right_dark.png"
+                                                   HeightRequest="20"
+                                                   WidthRequest="20"
+                                                   VerticalOptions="Center" />
+                                        </Grid>
+                                    </Frame>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                            
+                            <CollectionView.EmptyView>
+                                <VerticalStackLayout VerticalOptions="Center" 
+                                                     HorizontalOptions="Center"
+                                                     Padding="20">
+                                    <Label Text="Нет запланированных встреч"
+                                           FontSize="16"
+                                           TextColor="{StaticResource TextSecondaryColor}"
+                                           HorizontalOptions="Center" />
+                                </VerticalStackLayout>
+                            </CollectionView.EmptyView>
+                        </CollectionView>
+                        
+                    </VerticalStackLayout>
+                </ScrollView>
+            </Grid>
+
+            <!-- Вкладка "Контрольные точки" -->
+            <Grid IsVisible="{Binding IsCheckpointsTabActive}">
+                <ScrollView>
+                    <VerticalStackLayout Padding="15" Spacing="10">
+                        
+                        <Label Text="Контрольные точки:"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextPrimaryColor}"
+                               Margin="0,10,0,15" />
+
+                        <CollectionView ItemsSource="{Binding ControlPoints}"
+                                        SelectionMode="None">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="home:ControlPointItemView">
+                                    <Frame BackgroundColor="{StaticResource SurfaceColor}"
+                                           CornerRadius="8"
+                                           Padding="15"
+                                           Margin="0,0,0,10"
+                                           HasShadow="True"
+                                           BorderColor="Transparent">
+                                        
+                                        <Grid ColumnDefinitions="*, Auto">
+                                            <VerticalStackLayout Grid.Column="0" Spacing="3">
+                                                <Label Text="{Binding Title}"
+                                                       FontSize="16"
+                                                       FontAttributes="Bold"
+                                                       TextColor="{StaticResource TextPrimaryColor}" />
+                                                <Label Text="{Binding DateText, StringFormat='{0:dd.MM.yyyy}'}"
+                                                       FontSize="14"
+                                                       TextColor="{StaticResource TextSecondaryColor}" />
+                                            </VerticalStackLayout>
+                                            
+                                            <ImageButton Grid.Column="1"
+                                                         Source="edit_dark.png"
+                                                         HeightRequest="24"
+                                                         WidthRequest="24"
+                                                         BackgroundColor="Transparent"
+                                                         VerticalOptions="Center"
+                                                         Command="{Binding Source={x:Reference ThisPage}, Path=BindingContext.EditCheckpointCommand}"
+                                                         CommandParameter="{Binding .}" />
+                                        </Grid>
+                                    </Frame>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                            
+                            <CollectionView.EmptyView>
+                                <VerticalStackLayout VerticalOptions="Center" 
+                                                     HorizontalOptions="Center"
+                                                     Padding="20">
+                                    <Label Text="Нет контрольных точек"
+                                           FontSize="16"
+                                           TextColor="{StaticResource TextSecondaryColor}"
+                                           HorizontalOptions="Center" />
+                                </VerticalStackLayout>
+                            </CollectionView.EmptyView>
+                        </CollectionView>
+                        
+                    </VerticalStackLayout>
+                </ScrollView>
+                
+                <!-- Кнопка добавления -->
+                <Button Text="+"
+                        FontSize="24"
+                        BackgroundColor="{StaticResource PrimaryColor}"
+                        TextColor="White"
+                        CornerRadius="28"
+                        HeightRequest="56"
+                        WidthRequest="56"
+                        HorizontalOptions="Center"
+                        VerticalOptions="End"
+                        Margin="0,0,0,20"
+                        Command="{Binding AddCheckpointCommand}" />
+            </Grid>
+            
+        </Grid>
+
+        <!-- Индикатор загрузки -->
+        <ActivityIndicator Grid.Row="1"
+                           IsRunning="{Binding IsLoading}"
+                           IsVisible="{Binding IsLoading}"
+                           Color="{StaticResource PrimaryColor}"
+                           HeightRequest="50"
+                           WidthRequest="50"
+                           VerticalOptions="Center"
+                           HorizontalOptions="Center" />
+        
+    </Grid>
+    
+</ContentPage>
